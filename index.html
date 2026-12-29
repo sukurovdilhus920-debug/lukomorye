@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Лукоморье · Аренда бани</title><meta name="description" content="Аренда бани «Лукоморье». Банный чан, мангальная зона и комнаты отдыха. Фотографии, цены, правила посещения и контакты."><meta name="page-type" content="place"><meta name="site-kind" content="other"><meta name="page-kind" content="place">
+<title>Лукоморье · Рыбалка, баня и проживание у воды</title><meta name="description" content="Рыбалка, баня и отдых у воды в «Лукоморье». Рыбалка, баня и чан у воды. Номера и мангальная зона. Фотографии, цены, правила посещения и контакты."><meta name="page-type" content="place"><meta name="site-kind" content="other"><meta name="page-kind" content="place">
 <meta name="theme-color" content="#03080B">
 <style>
 /* ---------- Embedded fonts (offline) ---------- */
@@ -466,7 +466,228 @@ body:not(.rest) #info .shot:not(:focus-visible){clip-path:inset(calc(var(--crop,
 .chats a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 clamp(14px,1.6vw,26px);border-radius:30px;background:#ffe1a8;color:#241e14;font:500 16px "Segoe UI",sans-serif;text-shadow:none;transition:background .2s,transform .2s}
 .chats a:hover{background:#ffd276;transform:translateY(-2px)}
 @media(max-width:370px){.chats a{font-size:14px;padding:0 12px}}
-</style>
+.ask,.more{display:inline-flex;align-items:center;margin-top:24px;padding:14px 22px;background:#ffe1a8;color:#302410;border-radius:32px;text-shadow:none;font-size:16px}
+.ask:hover,.more:hover{background:#fff3d4}
+#info .copy{min-width:0}
+#info #fishing .copy p,#info #rooms .copy p{font-size:clamp(18px,1.55vw,28px)}
+#info #gallery{background:#141712dc;box-shadow:0 0 0 100vmax #141712dc;clip-path:inset(0 -100vmax)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.filters button{border:1px solid #fff4;padding:11px 18px;font-size:16px;border-radius:28px;min-height:44px}
+.filters button[aria-pressed=true]{background:#ffdfa0;color:#231e14}
+.mosaic{columns:3;column-gap:14px}
+.tile{width:100%;display:block;border-radius:12px;overflow:hidden;margin:0 0 14px;cursor:zoom-in;break-inside:avoid}
+.tile img{display:block;width:100%;height:auto;transition:transform .65s}
+.tile:hover img{transform:scale(1.045)}
+.more{justify-self:center}
+.more[hidden]{display:none}
+#info :is(#bath,#rooms){grid-template-columns:1fr 42%}
+#info :is(#bath,#rooms) .copy{grid-column:2;grid-row:1}
+#info section{background:transparent}
+#info .rates dt{min-width:0}
+#info .rates dd{white-space:nowrap}
+#info #fishing .spread{align-items:center}
+#fishing .shot:nth-child(2){margin-top:22%}
+@media(min-width:761px){#info #fishing .shot{aspect-ratio:9/15}}
+@media(max-width:900px){.mosaic{columns:2}.filters button{padding:10px 13px}.nav__links{gap:7px}.nav__link{font-size:13px}}
+@media(max-width:760px){#info :is(#bath,#rooms){grid-template-columns:100%}#info :is(#bath,#rooms) .copy{grid-column:auto;grid-row:auto}.mosaic{column-gap:8px}.tile{margin-bottom:8px}.filters{gap:6px}.filters button{font-size:14px}#info section{min-height:auto;padding:62px 0}.nav__links{gap:0}}
+@media(min-width:650px) and (max-width:740px){.nav__link{font-size:12px}.nav{gap:8px;padding-left:9px}.nav__partner{padding-left:12px}}
+@media(prefers-reduced-motion:no-preference){.tile{animation:appearPic .52s ease-out}@keyframes appearPic{from{opacity:0;transform:translateY(12px)}}}
+@media(min-width:650px) and (max-width:760px){.nav__links{gap:12px}}
+#info{background:rgba(9,8,6,.29)}
+#info .copy{min-width:0}
+@media(max-width:649px){.nav__link{font-size:16px}}
+
+#info section{row-gap:clamp(14px,2vw,36px)}
+.story{grid-column:1/-1;display:grid;gap:clamp(10px,1.3vw,26px);min-width:0}
+.band{display:grid;grid-template-columns:var(--cols);gap:inherit;height:clamp(235px,26vw,540px)}
+.band:has(:nth-child(4)){height:clamp(210px,23vw,460px)}
+.band:not(:has(:nth-child(3))){height:clamp(260px,31vw,620px)}
+.story .shot{height:100%;width:100%;min-width:0;min-height:0;aspect-ratio:auto}
+.story .shot img{position:absolute;inset:0}
+@media(max-width:760px){
+.story .band{grid-template-columns:repeat(2,minmax(0,1fr));height:auto;grid-auto-rows:55vw}
+.band:has(>:nth-child(3):last-child) .shot:first-child{grid-column:1/-1}
+.story .shot:after{width:26px;height:26px;right:6px;bottom:6px}
+}
+.river-pin,.river-rail{display:contents}
+.motion-on #fishing .story{display:block;position:relative}
+.motion-on .river-pin{position:sticky;display:block;top:20vh;height:60vh;overflow:clip;border-radius:14px}
+.motion-on .river-rail{display:flex;height:100%;gap:clamp(12px,1.3vw,26px);position:relative}
+.motion-on .river-rail .band{display:contents}
+.motion-on #fishing .story .shot{flex:0 0 min(41vw,62vh);aspect-ratio:auto;margin:0;height:100%}
+
+
+.motion-on #rooms .story{display:block;isolation:isolate}
+.motion-on #rooms .band{position:sticky;top:20vh;height:min(60vh,34vw);background:#201c16;border-radius:15px;gap:12px;transform-origin:center top;box-shadow:0 -8px 32px #0005}
+.motion-on #rooms .band+.band{margin-top:24vh}
+.motion-on #rooms .band:nth-child(2){top:22vh}
+.motion-on #rooms .band:nth-child(3){top:24vh}
+.motion-on #rooms .band:nth-child(4){top:26vh}
+.motion-on #booking .spread{grid-column:1/-1}
+.motion-on #booking .copy{grid-column:1/-1;max-width:760px}
+.motion-on #booking .spread .shot{aspect-ratio:2.45}
+.motion-on #info #booking .shot:not(:focus-visible){clip-path:inset(0 var(--side,0%) round 14px)}
+.motion-on .shot:focus-visible{filter:none!important;opacity:1!important;outline-offset:-4px}
+@media(max-width:760px){
+.motion-on #fishing .story .shot{flex-basis:78vw}
+.motion-on .river-pin{height:min(60vh,104vw);top:calc((100vh - min(60vh,104vw))/2)}
+.motion-on #rooms .band{height:60vh;grid-auto-rows:1fr;grid-template-rows:repeat(2,minmax(0,1fr));gap:7px}
+.motion-on #booking .spread .shot{aspect-ratio:1.24}
+}
+@media(prefers-reduced-motion:reduce){.shot img{transform:none!important}}
+.scene:after{transition:background-color .65s;background:rgba(0,0,0,.4)}
+body[data-zone=grill] .scene:after{background-color:rgba(57,17,3,.46)}
+body[data-zone=grill] .scene video.live{filter:saturate(calc(1 + .4 * var(--heat)))}
+.scene video[data-clip="8027296"]{object-position:30% center}
+#info #fishing .copy p,#info #grill .copy p{font-size:clamp(17px,1.35vw,24px)}
+.trip{margin:18px 0 0;border-block:1px solid #ffe2b078}
+.base,.trip label{display:flex;align-items:center;gap:12px;padding:13px 0;font-size:clamp(16px,1.32vw,23px)}
+.trip label{cursor:pointer;border-block-start:1px solid #ffffff40}
+.trip input{margin:0;width:21px;height:21px;accent-color:#ffdb97;flex:none}
+.base b,.base output,.trip span{margin-left:auto;color:#ffdd97;white-space:nowrap}
+.base output{font-weight:600;font-size:1.28em}
+.trip .base:last-child{border-top:1px solid #ffe2b078}
+.trophy{grid-column:1/-1;margin-top:5vh}
+.trophy h3{font:400 clamp(38px,4.6vw,82px)/1.12 Kurale;color:#ffe1a8;margin:0}
+#info .trophy p{max-width:48em;margin:16px 0 0;font-size:clamp(16px,1.28vw,22px)}
+.amenities{display:flex;justify-content:space-between;gap:6px;border-block:1px solid #ffe2b078;padding:22px 0;margin:24px 0 8px}
+.amenities div{display:grid;justify-items:center;gap:10px;font-size:clamp(14px,1.2vw,20px)}
+.amenities svg,.float svg{fill:none;stroke:#ffdd97;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:38px}
+.float svg{width:110px;stroke-width:1.1;margin-left:-15px}
+.bob{clip-path:inset(0 0 17px 0)}
+.float svg{clip-path:inset(0 0 11px 0)}
+.bob{transform-origin:62px 58px;clip-path:none}
+.circles{transform-origin:62px 58px}
+@media(prefers-reduced-motion:no-preference){
+body:not(.rest) .bob{animation:bite 7s ease-in-out infinite}
+body:not(.rest) .circles{animation:ring 3.5s ease-out infinite}
+#grill .spread{grid-column:1/-1}
+#grill .copy{grid-column:1/-1;max-width:800px}
+#grill .spread .shot{aspect-ratio:2.6}
+body:not(.rest) #grill .spread img{animation:sweep 18s ease-in-out infinite alternate}
+}
+@keyframes sweep{from{object-position:40% 14%}to{object-position:65% 86%}}
+@keyframes bite{0%,100%{transform:rotate(8deg)}33%,60%{transform:translateY(3px) rotate(-8deg)}68%,80%{transform:translateY(17px) rotate(13deg)}73%{transform:translateY(6px)}85%{transform:translateY(49px)}93%{transform:translateY(-2px)}}
+@keyframes ring{from{transform:scale(.3);opacity:1}to{transform:scale(1.75);opacity:0}}
+@media(max-width:760px){#grill .spread .shot{aspect-ratio:1.55}.trip label,.base{gap:7px}.float svg{width:90px}}
+@media(min-width:650px) and (max-width:800px){.nav__links{gap:8px}}
+@media(prefers-reduced-motion:reduce){.bob{transform:rotate(7deg)}}
+
+
+#fishing .story [data-photo="20"]::before,#fishing .story [data-photo="80"]::before{position:absolute;z-index:1;bottom:15px;left:12px;background:#17140fd9;color:#ffe1a8;padding:8px 13px;border-radius:20px;font:18px Kurale}
+#fishing .story [data-photo="20"]::before{content:"Карп?"}
+#fishing .story [data-photo="80"]::before{content:"Карась?"}
+@media(max-width:600px){#fishing .story [data-photo]::before{font-size:14px!important;padding:5px 8px!important}}
+body[data-zone="home"] #air{display:none}
+.stage .spread{width:min(36vw,51dvh);right:7vw;bottom:15%;top:auto}
+.stage .spread .shot{aspect-ratio:4/5;border-radius:18px;box-shadow:0 12px 45px #0005}
+.stage .spread .shot img{object-position:center 56%}
+@media(max-width:649px) and (min-height:501px){
+.stage .spread{top:12%;bottom:auto;right:var(--gutter,6vw);width:min(72vw,39dvh)}
+.stage .spread .shot{aspect-ratio:1.2}
+}
+@media(max-height:650px) and (max-width:649px){.stage .spread{width:34vw;top:15%;right:5vw}.stage .spread .shot{aspect-ratio:1.25}}
+@media(max-height:500px){.stage .spread{width:min(30vw,44dvh);top:22%;bottom:auto}.stage .spread .shot{aspect-ratio:1.1}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.rest) .stage .spread{animation:shoreIn 1.25s .25s cubic-bezier(.2,.72,.2,1) both}
+body:not(.rest) .stage .spread img{animation:shoreZoom 7s ease-in-out infinite alternate}
+@keyframes shoreIn{from{opacity:0;transform:translateY(35px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes shoreZoom{from{scale:1}to{scale:1.045}}
+}
+#info section{position:relative;border-bottom:1px solid #e6bf786e}
+#info section:before{content:"";position:absolute;top:-16px;left:calc(50% - 55px);width:110px;height:32px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 32'%3E%3Cg fill='%23f2cd88'%3E%3Cpath id='l' d='M54 16 Q32 0 22 5Q29 15 54 16M45 16Q30 26 18 23Q23 15 45 16M30 16Q9 9 2 16Q8 23 30 16'/%3E%3Cuse href='%23l' transform='translate(110 0) scale(-1 1)'/%3E%3Cpath d='M55 3L60 16L55 29L50 16Z'/%3E%3C/g%3E%3C/svg%3E")}
+#info .copy,.timeline,.answers,.pack,.voices article{background:rgba(15,18,14,.68);border-radius:16px;padding:clamp(18px,2.4vw,48px)}
+#info .copy p,#info .guide p{font-size:clamp(17px,1.35vw,23px);line-height:1.55}
+#info .copy h2,#info .guide h2{font-size:clamp(35px,3.8vw,78px);overflow-wrap:anywhere}
+#info .guide{min-height:0;gap:clamp(24px,4vw,78px)}
+#info :is(#day,#faq){grid-template-columns:1fr 40%}
+#info :is(#day,#faq) .copy{grid-column:2;grid-row:1}
+#info .guide small{font-size:15px;line-height:1.6;color:#ffdfa3}
+.detailLink,.shortcuts a{display:inline-flex;align-items:center;color:#ffda99;min-height:46px;margin-top:12px}
+.detailLink:hover,.shortcuts a:hover,.voices a{text-decoration:underline}
+.shortcuts{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;background:#0d110dc9;padding:12px 20px;border-radius:12px}
+.shortcuts a{margin:0}
+.viewpic{display:block;width:100%;aspect-ratio:1.45;overflow:hidden;border-radius:15px;cursor:zoom-in}
+.viewpic img{width:100%;height:100%;object-fit:cover;transition:transform .65s}
+.viewpic:hover img{transform:scale(1.05)}
+.timeline{list-style:none;margin:0}
+.timeline a{display:flex;gap:22px;align-items:flex-start;padding:18px 0}
+.timeline li+li,.pack label+label,details+details{border-top:1px solid #edd8ac4d}
+.timeline strong{display:block;font:clamp(23px,2vw,38px) Kurale}
+.timeline a:hover strong,summary:hover{color:#ffdc95}
+.etch{width:42px;flex:none;color:#f7ce80;margin-top:12px}
+.pack label,summary{display:flex;align-items:center;gap:13px;padding:18px 0;cursor:pointer}
+.pack input{width:21px;height:21px;accent-color:#e8bc78;flex:none}
+summary{list-style:none;justify-content:space-between;font-size:clamp(17px,1.4vw,23px)}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:26px/1 Kurale;color:#ffda99}
+details[open] summary:after{content:"−"}
+details p{margin:0 0 22px;color:#ffedcd}
+#info #reviews{grid-template-columns:100%}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.voices article{padding:14px 14px 26px;display:flex;flex-direction:column}
+blockquote{font:clamp(20px,1.65vw,34px)/1.35 Kurale;margin:22px 10px}
+cite{margin:auto 10px 0;color:#ffda99;font-style:normal}
+#reviews small a{text-decoration:underline}
+#directions iframe{width:100%;height:clamp(330px,44vh,600px);border:0;border-radius:16px;background:#212018}
+.quickWa{position:fixed;right:13px;bottom:76px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;z-index:7;color:white;background:#18774c;box-shadow:0 3px 20px #0005;border:1px solid #fff6}
+.quickWa:hover{background:#1b925c}
+@media(max-width:900px){#info .copy{padding:16px}.voices{grid-template-columns:1fr}.timeline a{gap:12px}}
+@media(max-width:760px){#info :is(#day,#faq){grid-template-columns:100%}#info :is(#day,#faq) .copy{grid-column:auto;grid-row:auto}.quickWa{right:10px;bottom:70px;width:44px;height:44px}#nature{right:10px}.shortcuts{gap:0 14px}#info .copy h2{font-size:clamp(29px,8vw,42px)}.timeline span{font-size:16px}.etch{width:32px}.trip label,.trip .base{font-size:15px}.rates dt{overflow-wrap:anywhere}}
+@media(prefers-reduced-motion:no-preference){
+body:not(.rest) .entry.inSight{animation:drift .78s ease-out both}
+body:not(.rest) .inSight .etch,body:not(.rest) .amenities.inSight svg{animation:sketch 1.65s ease-out both;stroke-dasharray:140}
+@keyframes drift{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes sketch{from{stroke-dashoffset:140}to{stroke-dashoffset:0}}
+}
+
+#info #booking .reservation{grid-column:1/-1;width:100%;max-width:920px;justify-self:center;background:rgba(0,0,0,.24);text-shadow:0 1px 5px #0009;border:1px solid #ffffff24}
+#requestForm fieldset{margin:28px 0 0;padding:0;border:0;min-width:0}
+#requestForm legend{padding:0 0 14px;font:clamp(22px,2.1vw,30px) Kurale;color:#ffdd96}
+.service,.service label,#extras label,.sendBtns{display:flex;align-items:center;gap:12px}
+.service{border-top:1px solid #fff3;justify-content:space-between}
+.service label,#extras label{min-height:54px;padding:8px 0;cursor:pointer}
+.service label:first-child{flex:1}
+#requestForm [hidden]{display:none}
+#requestForm input,#requestForm textarea{font:inherit;color:#fff4da;accent-color:#ffd483;color-scheme:dark;min-width:0}
+#requestForm input:not([type=checkbox]),#requestForm textarea{display:block;width:100%;padding:11px 12px;border:1px solid #ffffff47;background:#fff1;border-radius:9px;margin:6px 0 14px;min-height:46px}
+#requestForm input[type=checkbox]{width:21px;height:21px;flex:none;margin:0}
+#requestForm .qty input[type=number]{width:72px;margin:0}
+#requestForm small{display:block;color:#dfd7c6;line-height:1.45;font-size:14px}
+#extras{background:#ffffff09;padding:0 14px}
+#requestTotal{font:24px Kurale;color:#ffd483;margin:16px 0 6px}
+.when{display:grid;grid-template-columns:1fr 1fr .65fr;gap:16px}
+.when label{min-width:0}
+#draft{border-block:1px solid #fff3}
+#preview{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6}
+#copyText{padding:14px 0;color:#ffda99}
+#requestForm #alertText{margin:12px 0;color:#ffce98}
+.sendBtns{margin-bottom:14px;flex-wrap:wrap}
+.sendBtns button{background:#ffdfa8;color:#241a0f;min-height:52px;border-radius:28px;flex:1;padding:12px 18px;font-weight:600;white-space:nowrap}
+.sendBtns button:hover{background:#fff1cc}
+@media(max-width:680px){.when{grid-template-columns:100%;gap:0}.sendBtns button{flex-basis:100%}.service,.service label{gap:7px}#requestForm{font-size:16px}body:has(#requestForm:focus-within) :is(.quickWa,#nature){visibility:hidden}}
+@media(max-width:400px){#requestForm .qty input[type=number]{width:54px;padding:7px}.service label:first-child{overflow-wrap:anywhere}}
+
+#requestForm #visit{display:none}
+#calendar{padding:14px 18px;margin:0 0 18px;border-radius:16px;border:1px solid #ffdfa83d;background:#0002}
+.calTop,.calBottom{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.calTop strong{font:clamp(21px,3vw,30px) Kurale;color:#ffdfa8;text-transform:capitalize}
+#calendar table{table-layout:fixed;width:100%;border-spacing:3px;margin:10px 0}
+#calendar th{font-weight:400;color:#d4cabb;font-size:14px;padding-bottom:6px}
+#calendar td{padding:0;text-align:center}
+#calendar button{min-height:44px;border-radius:10px;color:#fff4db;font-variant-numeric:tabular-nums}
+#calendar .calTop button{width:44px;font-size:30px}
+#calendar td button{width:100%;background:#ffffff09}
+#calendar button:disabled{opacity:.33;cursor:default}
+#calendar :is(td,th):nth-child(n+6) button,#calendar th:nth-child(n+6),#calendar #todayBtn{color:#ffd590}
+#calendar button[aria-current=date]{box-shadow:inset 0 0 0 1px #ffdb95}
+#calendar button:enabled:hover{background:#ffdfaa29}
+#calendar td button[aria-pressed=true]{background:#ffdb95;color:#20170f;font-weight:700}
+.calBottom{border-top:1px solid #ffffff24;font-size:15px;flex-wrap:wrap}
+#picked{color:#ffdfa8}
+.when{grid-template-columns:1.6fr 1fr}
+@media(max-width:680px){#calendar{padding:8px 0;border:none}#calendar table{border-spacing:1px}#calendar td button{font-size:15px}.when{grid-template-columns:1fr}}
+#requestForm #calendar{background:rgba(0,0,0,.34)}#calendar button:disabled{opacity:.52}#calendar td button[aria-pressed=true]{text-shadow:none}#requestForm .sendBtns button{text-shadow:none}</style>
 <script>
 (function(h){try{if('animate' in h&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('rv-pre');
 window.__rvFailsafe=setTimeout(function(){h.classList.remove('rv-pre','rv-run');},3500);}}catch(e){}})(document.documentElement);
@@ -475,11 +696,12 @@ window.__rvFailsafe=setTimeout(function(){h.classList.remove('rv-pre','rv-run');
 <body>
 <div class="scene" aria-hidden="true"><canvas id="air"></canvas>
     <video data-clip="6338330" muted playsinline loop autoplay class="live" src="media/forest.mp4"></video>
-
-
-
-
-<video data-clip="27773032" muted playsinline loop preload="auto" src="media/sunset.mp4"></video>
+<video muted playsinline loop data-clip="8027296" preload="metadata" src="media/fishing.mp4"></video>
+<video muted playsinline loop data-clip="9145750" preload="metadata" src="media/steam.mp4"></video>
+<video muted playsinline loop data-clip="5976356" preload="metadata" src="media/tub.mp4"></video>
+<video muted playsinline loop data-clip="16998337" preload="metadata" src="media/evening.mp4"></video>
+<video muted playsinline loop data-clip="3209799" preload="metadata" src="media/grill.mp4"></video>
+<video data-clip="27773032" muted playsinline loop preload="metadata" src="media/sunset.mp4"></video>
     <div class="shade shade--x"></div>
     <div class="shade shade--y"></div>
     <div class="shade shade--corner"></div>
@@ -489,7 +711,7 @@ window.__rvFailsafe=setTimeout(function(){h.classList.remove('rv-pre','rv-run');
     <a class="mark" href="#home" aria-label="Лукоморье — на главную"><svg id="bear-logo" xmlns="http://www.w3.org/2000/svg" viewBox="1319 18 624 771" aria-hidden="true"><defs><clipPath id="bearShield"><path d="M1320 19H1941V562Q1941 646 1890 689C1827 748 1682 735 1631 789C1582 741 1450 754 1373 692Q1320 641 1320 563Z"/></clipPath></defs><image width="1962" height="801" clip-path="url(#bearShield)" href="media/crest.png"/></svg></a>
 
     <nav class="nav" id="site-nav" aria-label="Навигация">
-      <ul class="nav__links"><li><a class="nav__link" href="#bath">О бане</a></li><li><a class="nav__link" href="#gallery" data-album>Фотографии</a></li><li><a class="nav__link" href="#prices">Цены</a></li><li><a class="nav__link" href="#rules">Правила</a></li><li><a class="nav__link" href="#contacts">Контакты</a></li></ul>
+      <ul class="nav__links"><li><a class="nav__link" href="#fishing">Рыбалка</a></li><li><a class="nav__link" href="#bath">Баня</a></li><li><a class="nav__link" href="#rooms">Номера</a></li><li><a class="nav__link" href="#grill">Мангал</a></li><li><a class="nav__link" href="#prices">Цены</a></li><li><a class="nav__link" href="#contacts">Контакты</a></li></ul>
       <a class="pill nav__partner" href="#booking">Бронь
         <span class="disc"><svg viewBox="0 0 4 7" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M.5.5 3.5 3.5.5 6.5"/></svg></span>
       </a>
@@ -505,22 +727,40 @@ window.__rvFailsafe=setTimeout(function(){h.classList.remove('rv-pre','rv-run');
 
   <section class="hero" aria-labelledby="hero-title">
     <p class="hero__brand">Лукоморье</p>
-    <h1 class="hero__title" id="hero-title"><span class="l1"><span class="rv-in">Аренда бани</span></span> <span class="l2"><span class="rv-in">для отдыха</span></span> <span class="l3"><span class="rv-in">с близкими</span></span></h1>
-    <p class="hero__lede"><span>Банный чан, мангальная зона</span> <span class="l2">и комнаты отдыха.</span></p>
+    <h1 class="hero__title" id="hero-title"><span class="l1"><span class="rv-in">Отдых</span></span> <span class="l2"><span class="rv-in">у воды</span></span> <span class="l3"><span class="rv-in">с близкими</span></span></h1>
+    <p class="hero__lede"><span>Рыбалка, баня и чан у воды.</span> <span class="l2">Номера и мангальная зона.</span></p>
     <div class="hero__actions">
-      <a class="pill cta" href="#bath">Об аренде
+      <a class="pill cta" href="#fishing">Рыбалка
         <span class="disc"><svg viewBox="0 0 4.5 8" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M.6.6 4 4 .6 7.4"/></svg></span>
       </a>
-      <a class="textlink" href="#gallery" data-album>Фотографии</a>
+      <a class="textlink" href="#about">О комплексе</a>
     </div>
   </section>
 
-  <div class="spread size1"><button class="shot" aria-haspopup="dialog" aria-label="Увеличить фото 1"><img alt="Стол и скамьи у окна в комнате отдыха" src="media/photo-1.jpg"></button></div><a class="cue" href="#prices">Узнать цены
+  <div class="spread size1"><button class="shot" data-photo="142" aria-haspopup="dialog" aria-label="Открыть фото — Отдых в чане на берегу"><img alt="Отдых в чане на берегу"></button></div><a class="cue" href="#prices">Узнать цены
     <svg viewBox="0 0 11 6" fill="none" stroke="#7CCBBA" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M.7.7 5.5 5.3 10.3.7"/></svg>
   </a>
 </main>
-<div id="info">
-<section id="bath" aria-labelledby="heading-bath"><div class="copy"><h2 id="heading-bath">О бане</h2><p>Между заходами в парную можно отдохнуть в чане или в одной из комнат отдыха. А если хотите приготовить ужин на углях, на территории есть мангальная зона. Для ночлега есть гостиничные номера «Стандарт» и «Комфорт».</p></div><div class="spread size2"><button class="shot" aria-haspopup="dialog" aria-label="Увеличить фото 2"><img alt="Деревянные полки и печь в парной" src="media/photo-2.jpg"></button><button class="shot" aria-haspopup="dialog" aria-label="Увеличить фото 3"><img alt="Вход в парную из душевой" src="media/photo-3.jpg"></button></div></section><section id="gallery" aria-labelledby="heading-gallery"><div class="copy"><h2 id="heading-gallery">Чан и берег</h2></div><div class="spread size3"><button class="shot" aria-haspopup="dialog" aria-label="Увеличить фото 4"><img alt="Чан с деревянной лестницей у воды" src="media/photo-4.jpg"></button><button class="shot" aria-haspopup="dialog" aria-label="Увеличить фото 5"><img alt="Чан рядом с баней на берегу" src="media/photo-5.jpg"></button><button class="shot" aria-haspopup="dialog" aria-label="Увеличить фото 6"><img alt="Ступени к настилу у реки" src="media/photo-6.jpg"></button></div></section><section id="prices" aria-labelledby="heading-prices"><div class="copy"><h2 id="heading-prices">Цены</h2><dl class="rates"><div><dt>Баня</dt><dd>3 000 ₽ / час</dd></div><div><dt>Чан</dt><dd>2 500 ₽ / час</dd></div><div><dt>Мангальная зона</dt><dd>6 000 ₽ / день</dd></div><div><dt>Номер «Стандарт»</dt><dd>6 000 ₽ / сутки</dd></div><div><dt>Номер «Комфорт»</dt><dd>8 000 ₽ / сутки</dd></div></dl><p class="holiday">В праздничные дни цена договорная.</p></div><div class="spread size1"><button class="shot" aria-haspopup="dialog" aria-label="Увеличить фото 7"><img alt="Комната отдыха с телевизором" src="media/photo-7.jpg"></button></div></section><section id="rules" aria-labelledby="heading-rules"><div class="copy"><h2 id="heading-rules">Правила</h2><p>Здесь расскажем, что взять с собой и как перенести или отменить визит.</p></div><div class="spread size1"><button class="shot" aria-haspopup="dialog" aria-label="Увеличить фото 8"><img alt="Душевые кабины и купель" src="media/photo-8.jpg"></button></div></section><section id="contacts" aria-labelledby="heading-contacts"><div class="copy"><h2 id="heading-contacts">Контакты</h2><a class="phone" href="tel:+79046273311">+7 904 627-33-11</a><div class="chats"><a href="https://wa.me/79046273311" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://t.me/+79046273311" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></div><div class="spread size1"><button class="shot" aria-haspopup="dialog" aria-label="Увеличить фото 9"><img alt="Чан с печью на открытой площадке" src="media/photo-9.jpg"></button></div></section><section id="booking" aria-labelledby="heading-booking"><div class="copy"><h2 id="heading-booking">Бронирование</h2><p>Позвоните или напишите нам, чтобы уточнить свободное время. Укажите дату, число гостей и продолжительность отдыха.</p><a class="phone" href="tel:+79046273311">+7 904 627-33-11</a><div class="chats"><a href="https://wa.me/79046273311" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://t.me/+79046273311" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></div><div class="spread size1"><button class="shot" aria-haspopup="dialog" aria-label="Увеличить фото 10"><img alt="Терраса и причал у реки на закате" src="media/photo-10.jpg"></button></div></section>
+<div id="info"><section class="guide" id="about"><div class="copy"><h2>О Лукоморье</h2><p>За поворотом с улицы Маковского во Владивостоке — деревянные мостки, тихая вода и лес на другом берегу.</p><p>Летом сюда приезжают с удочками, зимой — в баню. В отзывах гости вспоминают первый снег над горячим чаном и то, как хозяин Всеволод подбрасывал дрова и рассказывал истории.</p><a class="detailLink" href="#reviews">Читать отзывы ↓</a></div><button class="viewpic" data-open="56" aria-label="Открыть панораму берега"><img alt="Лес и мостки у воды"></button>
+<div class="shortcuts"><a href="#day">Маршрут дня</a><a href="#packing">Что взять</a><a href="#faq">Вопросы</a><a href="#reviews">Отзывы</a><a href="#directions">Как добраться</a></div></section>
+<section class="guide" id="day"><div class="copy"><h2>Ваш день в Лукоморье</h2><p>Один из вариантов отдыха. Выбирайте занятия в любом порядке, каждое оплачивается отдельно.</p><a href="#prices" class="detailLink">Стоимость отдыха ↓</a></div><ol class="timeline"><li><a href="#fishing"><svg class="etch" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 29h34M7 35h26M10 24a10 10 0 0 1 20 0M20 3v6M5 10l5 5M35 10l-5 5M2 23h3M35 23h3"/></svg><div><small>Утро</small><strong>Рыбалка с мостков ↘</strong><span>Возьмите удочки напрокат или приезжайте со своими.</span></div></a></li><li><a href="#grill"><svg class="etch" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20h30a15 15 0 0 1-30 0ZM15 32l-3 5M25 32l3 5M12 14c-6-5 5-6 0-11M20 14c-5-5 5-6 0-11M28 14c-5-5 5-6 0-11"/></svg><div><small>День</small><strong>Обед под навесом ↘</strong><span>Соберитесь за длинным столом, пока на мангале готовится обед.</span></div></a></li><li><a href="#bath"><svg class="etch" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h32l-4 14H8ZM13 23v8M20 23v8M27 23v8M12 15c-6-6 4-6 0-11M20 15c-6-6 4-6 0-11M28 15c-6-6 4-6 0-11"/></svg><div><small>К вечеру</small><strong>Парная и купель ↘</strong><span>Чередуйте заходы в парную с отдыхом в комнате у окна.</span></div></a></li><li><a href="#shore"><svg class="etch" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M28 5A16 16 0 1 0 35 28A18 18 0 0 1 28 5ZM12 10l3 3M5 19h4"/></svg><div><small>Закат</small><strong>Чан на террасе ↘</strong><span>Завершите день у воды. Если хочется остаться до утра, выберите номер.</span></div></a></li></ol></section><section id="fishing"><div class="copy"><div class="float" aria-hidden="true"><svg viewBox="0 0 124 76"><ellipse class="circles" cx="62" cy="58" rx="33" ry="5"/><ellipse cx="62" cy="58" rx="25" ry="3"/><g class="bob"><path d="M62 59V12" stroke="#fff0bd" stroke-width="3"/><path d="M62 13V25" stroke="#ff733c" stroke-width="5"/><ellipse cx="62" cy="53" rx="7" ry="13" fill="#ff8048"/><path d="M55 54H69" stroke="white" stroke-width="4"/></g></svg></div><h2>Рыбалка у воды</h2><p>Забросьте удочку с деревянных мостков. Удочки и снасти можно взять напрокат, а сопровождение выбрать по желанию.</p><div class="trip"><div class="base">День рыбалки <b>1 500 ₽</b></div>
+<label><input type="checkbox" id="rods">Аренда удочек <span>+500 ₽</span></label>
+<label><input type="checkbox" id="guide">Сопровождение <span>+500 ₽</span></label>
+<div class="base">Итого за день <output id="sum" aria-live="polite">1 500 ₽</output></div></div><a class="ask" href="#booking" data-book="fishing">Записаться на рыбалку ↓</a></div><div class="spread size2"><button class="shot" data-photo="38" aria-haspopup="dialog" aria-label="Открыть фото — Рыбалка с настила на рассвете"><img alt="Рыбалка с настила на рассвете"></button><button class="shot" data-photo="52" aria-haspopup="dialog" aria-label="Открыть фото — Рыбак с уловом"><img alt="Рыбак с уловом"></button></div><div class="trophy"><h3>Наши трофеи</h3><p>Посмотрите, что поймали наши гости. Виды рыб определены по фотографиям и требуют уточнения.</p></div><div class="story"><div class="band" style="--cols:1fr 1fr"><button class="shot" data-photo="16" aria-haspopup="dialog" aria-label="Увеличить фото — На рыбалке"><img alt="На рыбалке"></button><button class="shot" data-photo="124" aria-haspopup="dialog" aria-label="Увеличить фото — На рыбалке"><img alt="На рыбалке"></button></div><div class="band" style="--cols:1.4fr 0.82fr 0.82fr"><button class="shot" data-photo="20" aria-haspopup="dialog" aria-label="Увеличить фото — На рыбалке"><img alt="На рыбалке"></button><button class="shot" data-photo="18" aria-haspopup="dialog" aria-label="Увеличить фото — На рыбалке"><img alt="На рыбалке"></button><button class="shot" data-photo="80" aria-haspopup="dialog" aria-label="Увеличить фото — На рыбалке"><img alt="На рыбалке"></button></div></div></section><section id="bath"><div class="copy"><h2>Баня и парная</h2><p>Прогрейтесь на деревянном полке, окунитесь в купель и отдохните за столом у окна.</p><a class="ask" href="#booking" data-book="bath">Выбрать время ↓</a></div><div class="spread size2"><button class="shot" data-photo="31" aria-haspopup="dialog" aria-label="Открыть фото — Парная с деревянными полками"><img alt="Парная с деревянными полками"></button><button class="shot" data-photo="72" aria-haspopup="dialog" aria-label="Открыть фото — Баня"><img alt="Баня"></button></div><div class="story"><div class="band" style="--cols:1.4fr 1.4fr 0.82fr 0.82fr"><button class="shot" data-photo="74" aria-haspopup="dialog" aria-label="Увеличить фото — Парная и купель"><img alt="Парная и купель"></button><button class="shot" data-photo="76" aria-haspopup="dialog" aria-label="Увеличить фото — Парная и купель"><img alt="Парная и купель"></button><button class="shot" data-photo="82" aria-haspopup="dialog" aria-label="Увеличить фото — Парная и купель"><img alt="Парная и купель"></button><button class="shot" data-photo="86" aria-haspopup="dialog" aria-label="Увеличить фото — Парная и купель"><img alt="Парная и купель"></button></div><div class="band" style="--cols:1.4fr 1.4fr 1.4fr"><button class="shot" data-photo="30" aria-haspopup="dialog" aria-label="Увеличить фото — Парная и купель"><img alt="Парная и купель"></button><button class="shot" data-photo="88" aria-haspopup="dialog" aria-label="Увеличить фото — Парная и купель"><img alt="Парная и купель"></button><button class="shot" data-photo="92" aria-haspopup="dialog" aria-label="Увеличить фото — Парная и купель"><img alt="Парная и купель"></button></div><div class="band" style="--cols:1.4fr 0.82fr"><button class="shot" data-photo="94" aria-haspopup="dialog" aria-label="Увеличить фото — Парная и купель"><img alt="Парная и купель"></button><button class="shot" data-photo="96" aria-haspopup="dialog" aria-label="Увеличить фото — Парная и купель"><img alt="Парная и купель"></button></div></div></section><section id="shore"><div class="copy"><h2>Чан у воды</h2><p>С террасы видны вода, мостки и лес на другом берегу. Здесь можно встретить закат прямо в чане.</p><a class="ask" href="#booking" data-book="shore">Забронировать чан ↓</a></div><div class="spread size1"><button class="shot" data-photo="36" aria-haspopup="dialog" aria-label="Открыть фото — Чан на террасе"><img alt="Чан на террасе"></button></div><div class="story"><div class="band" style="--cols:1.4fr 0.82fr 0.82fr"><button class="shot" data-photo="58" aria-haspopup="dialog" aria-label="Увеличить фото — Чан на берегу"><img alt="Чан на берегу"></button><button class="shot" data-photo="0" aria-haspopup="dialog" aria-label="Увеличить фото — Чан на берегу"><img alt="Чан на берегу"></button><button class="shot" data-photo="35" aria-haspopup="dialog" aria-label="Увеличить фото — Чан на берегу"><img alt="Чан на берегу"></button></div><div class="band" style="--cols:0.82fr 0.82fr 0.82fr"><button class="shot" data-photo="114" aria-haspopup="dialog" aria-label="Увеличить фото — Чан на берегу"><img alt="Чан на берегу"></button><button class="shot" data-photo="116" aria-haspopup="dialog" aria-label="Увеличить фото — Чан на берегу"><img alt="Чан на берегу"></button><button class="shot" data-photo="22" aria-haspopup="dialog" aria-label="Увеличить фото — Чан на берегу"><img alt="Чан на берегу"></button></div></div></section><section id="rooms"><div class="copy"><h2>Проживание</h2><p>Останьтесь на ночь, чтобы выйти к воде с первыми лучами солнца. В аренду доступны комнаты двух категорий.</p><dl class="rates"><div><dt>Стандарт</dt><dd>6 000 ₽ / сутки</dd></div><div><dt>Комфорт</dt><dd>8 000 ₽ / сутки</dd></div></dl><a class="ask" href="#booking" data-book="rooms">Подобрать номер ↓</a></div><div class="spread size1"><button class="shot" data-photo="40" aria-haspopup="dialog" aria-label="Открыть фото — Номер с диваном и окном"><img alt="Номер с диваном и окном"></button></div><div class="story"><div class="band" style="--cols:1.4fr 0.82fr 0.82fr"><button class="shot" data-photo="24" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button><button class="shot" data-photo="50" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button><button class="shot" data-photo="42" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button></div><div class="band" style="--cols:0.82fr 0.82fr 1.4fr 1.4fr"><button class="shot" data-photo="48" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button><button class="shot" data-photo="100" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button><button class="shot" data-photo="122" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button><button class="shot" data-photo="126" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button></div><div class="band" style="--cols:0.82fr 0.82fr 0.82fr"><button class="shot" data-photo="128" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button><button class="shot" data-photo="130" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button><button class="shot" data-photo="110" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button></div><div class="band" style="--cols:0.82fr 0.82fr 0.82fr 0.82fr"><button class="shot" data-photo="46" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button><button class="shot" data-photo="120" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button><button class="shot" data-photo="44" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button><button class="shot" data-photo="118" aria-haspopup="dialog" aria-label="Увеличить фото — Номера"><img alt="Номера"></button></div></div></section><section id="grill"><div class="copy"><h2>Мангальная зона</h2><p>Соберите своих за одним столом. Пока на мангале тлеют угли, накройте ужин под навесом.</p><div class="amenities"><div><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M2 14L18 5L34 14ZM6 14V32M30 14V32"/></svg>Навес</div><div><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M3 10H33V15H3ZM7 15V31M29 15V31M1 22H12M24 22H35M3 22V31M33 22V31"/></svg>Стол и скамьи</div><div><svg aria-hidden="true" viewBox="0 0 36 36"><path d="M3 18H33Q32 29 24 29H12Q4 29 3 18ZM8 18V10A5 5 0 0 1 18 10V12M18 29V34"/></svg>Мойка</div></div><div class="base">Аренда на день <b>6 000 ₽</b></div><a class="ask" href="#booking" data-book="grill">Забронировать зону ↓</a></div><div class="spread size1"><button class="shot" data-photo="8" aria-haspopup="dialog" aria-label="Открыть фото — Стол и скамьи под навесом"><img alt="Стол и скамьи под навесом"></button></div><div class="story"><div class="band" style="--cols:1.4fr 1.4fr 1.4fr"><button class="shot" data-photo="4" aria-haspopup="dialog" aria-label="Увеличить фото — Двор и навес"><img alt="Двор и навес"></button><button class="shot" data-photo="2" aria-haspopup="dialog" aria-label="Увеличить фото — Двор и навес"><img alt="Двор и навес"></button><button class="shot" data-photo="6" aria-haspopup="dialog" aria-label="Увеличить фото — Двор и навес"><img alt="Двор и навес"></button></div><div class="band" style="--cols:1.4fr 1.4fr 1.4fr 1.4fr"><button class="shot" data-photo="10" aria-haspopup="dialog" aria-label="Увеличить фото — Двор и навес"><img alt="Двор и навес"></button><button class="shot" data-photo="12" aria-haspopup="dialog" aria-label="Увеличить фото — Двор и навес"><img alt="Двор и навес"></button><button class="shot" data-photo="14" aria-haspopup="dialog" aria-label="Увеличить фото — Двор и навес"><img alt="Двор и навес"></button><button class="shot" data-photo="140" aria-haspopup="dialog" aria-label="Увеличить фото — Двор и навес"><img alt="Двор и навес"></button></div></div></section><section id="prices" aria-labelledby="heading-prices"><div class="copy"><h2 id="heading-prices">Цены</h2><dl class="rates"><div><dt>Рыбалка</dt><dd>1 500 ₽ / день</dd></div><div><dt>Аренда удочек</dt><dd>500 ₽</dd></div><div><dt>Сопровождение по желанию</dt><dd>500 ₽</dd></div><div><dt>Баня</dt><dd>3 000 ₽ / час</dd></div><div><dt>Чан</dt><dd>2 500 ₽ / час</dd></div><div><dt>Мангальная зона</dt><dd>6 000 ₽ / день</dd></div><div><dt>Номер «Стандарт»</dt><dd>6 000 ₽ / сутки</dd></div><div><dt>Номер «Комфорт»</dt><dd>8 000 ₽ / сутки</dd></div></dl><p class="holiday">В праздничные дни цена договорная.</p></div><div class="spread size1"><button class="shot" data-photo="33" aria-haspopup="dialog" aria-label="Открыть фото — Комната отдыха"><img alt="Комната отдыха"></button></div><div class="story"><div class="band" style="--cols:1.4fr 1.4fr 1.4fr"><button class="shot" data-photo="34" aria-haspopup="dialog" aria-label="Увеличить фото — Комната отдыха"><img alt="Комната отдыха"></button><button class="shot" data-photo="106" aria-haspopup="dialog" aria-label="Увеличить фото — Комната отдыха"><img alt="Комната отдыха"></button><button class="shot" data-photo="108" aria-haspopup="dialog" aria-label="Увеличить фото — Комната отдыха"><img alt="Комната отдыха"></button></div></div></section><section id="rules" aria-labelledby="heading-rules"><div class="copy"><h2 id="heading-rules">Правила</h2><p>Если вам нужны удочки, снасти или сопровождение, сообщите об этом при бронировании. Условия переноса визита уточните при записи.</p></div><div class="spread size1"><button class="shot" data-photo="60" aria-haspopup="dialog" aria-label="Открыть фото — Дорожка вдоль берега"><img alt="Дорожка вдоль берега"></button></div><div class="story"><div class="band" style="--cols:1.4fr 1.4fr"><button class="shot" data-photo="68" aria-haspopup="dialog" aria-label="Увеличить фото — Спуск к воде"><img alt="Спуск к воде"></button><button class="shot" data-photo="70" aria-haspopup="dialog" aria-label="Увеличить фото — Спуск к воде"><img alt="Спуск к воде"></button></div></div></section><section class="guide" id="packing"><div class="copy"><h2>Что взять с собой</h2><p>Отмечайте вещи по мере сборов. Это подсказки для поездки, а не обязательные требования.</p><small id="packed" aria-live="polite"></small></div><div class="pack"><label><input type="checkbox">Купальник или плавки</label><label><input type="checkbox">Полотенце и нескользящие тапочки</label><label><input type="checkbox">Сухая сменная одежда</label><label><input type="checkbox">Тёплая кофта для вечера на берегу</label><label><input type="checkbox">Удочки и снасти, если берёте свои</label><label><input type="checkbox">Продукты и питьевая вода для пикника</label></div></section>
+<section class="guide" id="faq"><div class="copy"><h2>Частые вопросы</h2><a class="detailLink" href="#contacts">Спросить у нас ↓</a></div><div class="answers"><details><summary>Можно ли приехать без своих снастей?</summary><p>Да, удочки и снасти есть в прокате. Аренда удочек стоит 500 ₽. Стоимость остальных снастей уточните при записи.</p></details><details><summary>Сколько стоит день рыбалки с сопровождением?</summary><p>Рыбалка стоит 1 500 ₽ за день, сопровождение по желанию — ещё 500 ₽. С арендой удочек общая сумма составит 2 500 ₽.</p></details><details><summary>Как оплачиваются баня и чан?</summary><p>У каждого свой почасовой тариф. Баня стоит 3 000 ₽ в час, чан — 2 500 ₽ в час.</p></details><details><summary>Можно ли остаться на ночь?</summary><p>Да. Номер «Стандарт» стоит 6 000 ₽ за сутки, «Комфорт» — 8 000 ₽.</p></details><details><summary>Что есть в мангальной зоне?</summary><p>Под навесом стоят стол и скамьи, есть мойка. Аренда зоны на день — 6 000 ₽. Наличие угля и шампуров уточните заранее.</p></details><details><summary>Как забронировать отдых на праздник?</summary><p>Напишите или позвоните нам. Укажите дату, количество гостей и нужные услуги. В праздничные дни цена договорная.</p></details></div></section>
+<section class="guide" id="reviews"><h2>Отзывы гостей</h2><div class="voices"><article><button class="viewpic" data-open="36" aria-label="Открыть фото — Чан у воды"><img alt="Чан у воды"></button><blockquote>«Все построено с душой, с любовью.»</blockquote><cite>Леся Мягкая</cite></article><article><button class="viewpic" data-open="31" aria-label="Открыть фото — Полки и печь в парной"><img alt="Полки и печь в парной"></button><blockquote>«Баня шикарная.»</blockquote><cite>Николай Зуев</cite></article><article><button class="viewpic" data-open="64" aria-label="Открыть фото — Мостки у берега"><img alt="Мостки у берега"></button><blockquote>«Отдыхали на днях в баньке, и взрослые, и дети остались в восторге.»</blockquote><cite>Татьяна Ильинская</cite></article></div><small>Фотографии комплекса. Цитаты из <a href="https://lukomore-ulitsa-makovskogo.clients.site/" target="_blank" rel="noopener noreferrer">отзывов на Яндексе ↗</a></small></section>
+<section class="guide" id="directions"><div class="copy"><h2>Как добраться</h2><p>Владивосток, улица Маковского, 286</p><a class="ask" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/?mode=routes&amp;rtext=~43.239271%2C132.044469&amp;rtt=auto">Построить маршрут ↗</a><br><a class="detailLink" target="_blank" rel="noopener noreferrer" href="https://yandex.ru/maps/org/196089879259">Открыть Яндекс Карты ↗</a></div><iframe loading="lazy" title="Лукоморье на карте Владивостока" src="https://yandex.ru/map-widget/v1/?ll=132.044469%2C43.239271&amp;z=16&amp;pt=132.044469%2C43.239271%2Cpm2rdm"></iframe></section><section id="contacts" aria-labelledby="heading-contacts"><div class="copy"><h2 id="heading-contacts">Контакты</h2><a class="phone" href="tel:+79046273311">+7 904 627-33-11</a><div class="chats"><a href="https://wa.me/79046273311" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><a href="https://t.me/+79046273311" target="_blank" rel="noopener noreferrer">Telegram ↗</a></div></div><div class="spread size1"><button class="shot" data-photo="66" aria-haspopup="dialog" aria-label="Открыть фото — Площадка у воды"><img alt="Площадка у воды"></button></div><div class="story"><div class="band" style="--cols:1.4fr 1.4fr"><button class="shot" data-photo="136" aria-haspopup="dialog" aria-label="Увеличить фото — Вид на берег"><img alt="Вид на берег"></button><button class="shot" data-photo="138" aria-haspopup="dialog" aria-label="Увеличить фото — Вид на берег"><img alt="Вид на берег"></button></div></div></section><section id="booking" aria-labelledby="heading-booking"><div class="copy reservation"><h2 id="heading-booking">Бронирование</h2><p>Выберите услуги и отправьте заявку в чат. Бронь действует после подтверждения администратором.</p>
+<form id="requestForm">
+<fieldset><legend>01 · Что вам понадобится?</legend>
+<div class="service"><label><input type="checkbox" data-service="fishing" data-title="Рыбалка" data-unit="дн." data-rate="1500"><span>Рыбалка<small>1 500 ₽ / дн.</small></span></label><label class="qty" hidden><input aria-label="Рыбалка, дн." type="number" step="1" value="1" min="1" required disabled>дн.</label></div><div id="extras" hidden><label><input type="checkbox" id="rentRod">Аренда удочек · 500 ₽</label><label><input type="checkbox" id="withGuide">Сопровождение · 500 ₽</label></div><div class="service"><label><input type="checkbox" data-service="bath" data-title="Баня" data-unit="ч" data-rate="3000"><span>Баня<small>3 000 ₽ / ч</small></span></label><label class="qty" hidden><input aria-label="Баня, ч" type="number" step="1" value="1" min="1" required disabled>ч</label></div><div class="service"><label><input type="checkbox" data-service="shore" data-title="Чан" data-unit="ч" data-rate="2500"><span>Чан<small>2 500 ₽ / ч</small></span></label><label class="qty" hidden><input aria-label="Чан, ч" type="number" step="1" value="1" min="1" required disabled>ч</label></div><div class="service"><label><input type="checkbox" data-service="grill" data-title="Мангальная зона" data-unit="дн." data-rate="6000"><span>Мангальная зона<small>6 000 ₽ / дн.</small></span></label><label class="qty" hidden><input aria-label="Мангальная зона, дн." type="number" step="1" value="1" min="1" required disabled>дн.</label></div><div class="service"><label><input type="checkbox" data-service="standard" data-title="Номер «Стандарт»" data-unit="сут." data-rate="6000"><span>Номер «Стандарт»<small>6 000 ₽ / сут.</small></span></label><label class="qty" hidden><input aria-label="Номер «Стандарт», сут." type="number" step="1" value="1" min="1" required disabled>сут.</label></div><div class="service"><label><input type="checkbox" data-service="comfort" data-title="Номер «Комфорт»" data-unit="сут." data-rate="8000"><span>Номер «Комфорт»<small>8 000 ₽ / сут.</small></span></label><label class="qty" hidden><input aria-label="Номер «Комфорт», сут." type="number" step="1" value="1" min="1" required disabled>сут.</label></div>
+<div id="requestTotal" aria-live="polite"></div><small>В праздники цена договорная. Стоимость дополнительных услуг на несколько дней уточнит администратор.</small></fieldset>
+<fieldset><legend>02 · Когда и сколько гостей?</legend><div id="calendar"><input id="visit" type="hidden"><div class="calTop"><button type="button" aria-label="Предыдущий месяц" id="backMonth">‹</button><strong id="monthName" aria-live="polite"></strong><button type="button" aria-label="Следующий месяц" id="nextMonth">›</button></div><table aria-labelledby="monthName"><thead><tr><th scope="col">Пн</th><th scope="col">Вт</th><th scope="col">Ср</th><th scope="col">Чт</th><th scope="col">Пт</th><th scope="col">Сб</th><th scope="col">Вс</th></tr></thead><tbody id="days"></tbody></table><div class="calBottom"><button type="button" id="todayBtn">Сегодня</button><span id="picked" aria-live="polite">Выберите дату приезда</span></div><small>Свободные даты подтверждает администратор.</small></div><div class="when"><label>Время во Владивостоке<input id="arrival" type="time"></label><label>Гостей<input type="number" id="guests" value="1" required min="1" step="1"></label></div></fieldset>
+<fieldset><legend>03 · Имя и пожелания</legend><label>Ваше имя<input id="guestName" type="text" autocomplete="given-name" required maxlength="70" placeholder="Как к вам обращаться?"></label><label>Пожелания и требования<textarea id="wishes" maxlength="400" rows="3" placeholder="Например, баню к 16:00, а чан к 18:00"></textarea></label></fieldset>
+<details id="draft"><summary>Проверить текст заявки</summary><div id="preview"></div><button id="copyText" type="button">Скопировать текст</button></details>
+<p id="alertText" role="alert"></p>
+<div class="sendBtns"><button type="submit" value="wa">В WhatsApp ↗</button><button type="submit" value="tg">В Telegram ↗</button></div>
+<small>Откроется чат с готовым текстом. Нажмите «Отправить» в мессенджере.</small></form>
+<a class="phone" href="tel:+79046273311">+7 904 627-33-11</a></div><div class="spread size1"><button class="shot" data-photo="27" aria-haspopup="dialog" aria-label="Открыть фото — Вечер на террасе у воды"><img alt="Вечер на террасе у воды"></button></div><div class="story"><div class="band" style="--cols:1.4fr .82fr 1.4fr"><button class="shot" data-photo="56" aria-haspopup="dialog" aria-label="Открыть фото — Вид с набережной на воду"><img alt="Вид с набережной на воду"></button><button class="shot" data-photo="29" aria-haspopup="dialog" aria-label="Увеличить фото — Мостки у воды"><img alt="Мостки у воды"></button><button class="shot" data-photo="64" aria-haspopup="dialog" aria-label="Увеличить фото — Мостки у воды"><img alt="Мостки у воды"></button></div></div></section>
 <footer class="end"><a href="#home" class="signature" aria-label="Лукоморье — на главную"><svg width="72" height="89" aria-hidden="true"><use href="#bear-logo" width="72" height="89"/></svg>Лукоморье</a><a class="up" href="#home">Наверх ↑</a></footer></div>
 <script>
 /* Entrance timeline — one pass on first load.
@@ -604,7 +844,7 @@ window.__rvFailsafe=setTimeout(function(){h.classList.remove('rv-pre','rv-run');
 
 
 const films=[...document.querySelectorAll('.scene video')]
-const chapters=['home','contacts'].map(id=>document.getElementById(id))
+const chapters=['home','fishing','bath','shore','rooms','grill','prices','contacts'].map(id=>document.getElementById(id))
 let active=0,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0
 function state(){
  document.body.classList.toggle("rest",stopped);snd.setAttribute('aria-label',stopped?'Включить фон':'Приостановить фон')
@@ -620,8 +860,11 @@ function update(){
  raf=0
  let next=0
  chapters.forEach((section,i)=>{if(section.getBoundingClientRect().top<=innerHeight*.5)next=i})
+ document.body.dataset.zone=chapters[next].id; if(next===7)next=6
+ const warmth=Math.min(1,Math.max(0,(innerHeight*.85-document.getElementById('grill').getBoundingClientRect().top)/innerHeight))
+ document.body.style.setProperty('--heat',next===5?warmth:0)
  if(active===next)return
- active=next;window.dispatchEvent(new Event("mist"))
+ active=next;
  const current=films[next]
  playCurrent()
  const reveal=()=>{
@@ -630,7 +873,7 @@ function update(){
  setTimeout(()=>films.forEach((v,i)=>{if(i!==active)v.pause()}),900)
  }
  if(current.readyState>=2)reveal()
- else current.addEventListener('loadeddata',reveal,{once:true})
+ else {current.addEventListener('loadeddata',reveal,{once:true});current.preload='auto'}
 }
 function schedule(){if(!raf)raf=requestAnimationFrame(update)}
 addEventListener('scroll',schedule,{passive:true})
@@ -643,37 +886,108 @@ state();update();playCurrent()
 
 })();
 </script>
-<button id="nature" aria-label="Звуки природы" aria-pressed="false" title="Звуки природы"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="off" d="M16 10L21 15M21 10L16 15"/><path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><dialog id="viewer" aria-label="Просмотр фотографий"><img alt=""><output aria-live="polite"></output><button id="close" aria-label="Закрыть">×</button><button id="prev" aria-label="Предыдущее фото">←</button><button id="next" aria-label="Следующее фото">→</button></dialog>
+<a class="quickWa" href="https://wa.me/79046273311" target="_blank" rel="noopener noreferrer" aria-label="Написать в WhatsApp" title="Написать в WhatsApp"><svg viewBox="0 0 32 32" width="28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 23a13 13 0 1 1 5 5L3 30Z"/><path fill="currentColor" stroke="none" d="M10 9q2-1 3 0l1.5 4-2 2q2 4 6 5l2-2.5 4 2Q25 23 21 24C15 24 6 15 9 10Z"/></svg></a><button id="nature" aria-label="Звуки природы" aria-pressed="false" title="Звуки природы"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9H7L12 5V19L7 15H3Z"/><path class="off" d="M16 10L21 15M21 10L16 15"/><path class="on" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/></svg></button><dialog id="viewer" aria-label="Просмотр фотографий"><img alt=""><output aria-live="polite"></output><button id="close" aria-label="Закрыть">×</button><button id="prev" aria-label="Предыдущее фото">←</button><button id="next" aria-label="Следующее фото">→</button></dialog>
 <script>
 (()=>{
+const data={"142":"media/lake-1.jpg","0":"media/photo-4.jpg","2":"media/lake-2.jpg","4":"media/lake-3.jpg","6":"media/lake-4.jpg","8":"media/lake-5.jpg","10":"media/lake-6.jpg","12":"media/lake-7.jpg","14":"media/lake-8.jpg","16":"media/lake-9.jpg","18":"media/lake-10.jpg","20":"media/lake-11.jpg","22":"media/lake-12.jpg","24":"media/lake-13.jpg","27":"media/photo-10.jpg","29":"media/photo-6.jpg","30":"media/photo-3.jpg","31":"media/photo-2.jpg","33":"media/photo-7.jpg","34":"media/photo-1.jpg","35":"media/photo-5.jpg","36":"media/photo-9.jpg","38":"media/lake-14.jpg","40":"media/lake-15.jpg","42":"media/lake-16.jpg","44":"media/lake-17.jpg","46":"media/lake-18.jpg","48":"media/lake-19.jpg","50":"media/lake-20.jpg","52":"media/lake-21.jpg","56":"media/lake-22.jpg","58":"media/lake-23.jpg","60":"media/lake-24.jpg","64":"media/lake-25.jpg","66":"media/lake-26.jpg","68":"media/lake-27.jpg","70":"media/lake-28.jpg","72":"media/lake-29.jpg","74":"media/lake-30.jpg","76":"media/lake-31.jpg","80":"media/lake-32.jpg","82":"media/lake-33.jpg","86":"media/lake-34.jpg","88":"media/lake-35.jpg","92":"media/lake-36.jpg","94":"media/lake-37.jpg","96":"media/lake-38.jpg","100":"media/lake-39.jpg","106":"media/lake-40.jpg","108":"media/lake-41.jpg","110":"media/lake-42.jpg","114":"media/lake-43.jpg","116":"media/lake-44.jpg","118":"media/lake-45.jpg","120":"media/lake-46.jpg","122":"media/lake-47.jpg","124":"media/lake-48.jpg","126":"media/lake-49.jpg","128":"media/lake-50.jpg","130":"media/lake-51.jpg","136":"media/lake-52.jpg","138":"media/lake-53.jpg","140":"media/lake-54.jpg"}, groups={"Берег":[56,29,60,27,64,66,68,70,136,138],"Рыбалка":[38,52,124,16,20,18,80],"Баня":[31,72,74,76,82,86,30,88,92,94,96,33,34,106,108],"Чан":[36,58,0,35,114,116,22],"Проживание":[40,24,50,42,48,100,122,126,128,130,110,46,120,44,118],"Двор":[4,8,2,6,10,12,14,140]}, labels={"142":"Отдых в чане на берегу","8":"Стол и скамьи под навесом","27":"Вечер на террасе у воды","29":"Спуск к причалу","31":"Парная с деревянными полками","33":"Комната отдыха","34":"Стол у окна","36":"Чан на террасе","38":"Рыбалка с настила на рассвете","40":"Номер с диваном и окном","50":"Комната с диваном","52":"Рыбак с уловом","56":"Вид с набережной на воду","58":"Вид на воду из чана","60":"Дорожка вдоль берега","64":"Мостки у воды","66":"Площадка у воды","74":"Каменка в парной","76":"Печь в парной","124":"Улов в подсаке"}, all=[56,38,31,36,64,40,52,74,58,8,60,33,...Object.values(groups).flat().filter(id=>![56,38,31,36,64,40,52,74,58,8,60,33].includes(id))]
+let album=all,visible=0
+document.querySelectorAll('[data-open]').forEach(btn=>{
+ btn.firstElementChild.src=data[btn.dataset.open]
+ btn.onclick=()=>document.querySelector('button[data-photo="'+btn.dataset.open+'"]').click()
+})
+const bag=document.querySelector('.pack')
+const countBag=()=>document.querySelector('#packed').textContent='Собрано '+bag.querySelectorAll(':checked').length+' из '+bag.children.length
+bag.onchange=countBag;countBag()
+const watch=new IntersectionObserver(items=>items.forEach(e=>{if(e.isIntersecting){e.target.classList.add('inSight');watch.unobserve(e.target)}}),{threshold:0})
+document.querySelectorAll('#info .copy,.timeline li,.voices article,.amenities,.pack,.answers').forEach(el=>{el.classList.add('entry');watch.observe(el)})
+
+
 const shots=[...document.querySelectorAll('.shot')], dialog=document.querySelector('#viewer'), photo=dialog.querySelector('img'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
 
 let index=0,frame=0,start
+const stream=document.querySelector('#fishing .story')
+const pin=document.createElement('div'),rail=document.createElement('div')
+pin.className='river-pin';rail.className='river-rail'
+const bands=[...stream.children]
+rail.append(...bands);pin.append(rail);stream.append(pin)
+const cards=shots.map((el,i)=>({el,i,key:el.closest('section')?.id,order:[...el.parentElement.children].indexOf(el),x:0,y:0}))
+const stack=[...document.querySelectorAll('#rooms .story .band')]
+const clamp=x=>Math.min(1,Math.max(0,x))
+let travel=0
+function layout(){
+ document.body.classList.toggle('motion-on',!reduced.matches)
+ if(reduced.matches){
+  stream.style.height='';rail.style.transform=''
+  stack.forEach(b=>b.style.transform='')
+  cards.forEach(c=>{c.el.removeAttribute('style');c.x=c.y=0})
+  return
+ }
+ travel=Math.max(0,rail.scrollWidth-pin.clientWidth)
+ stream.style.height=(pin.offsetHeight+travel)+'px'
+ queue()
+}
 function draw(){
  frame=0
- const h=innerHeight
- shots.forEach((el,i)=>{
- const r=el.getBoundingClientRect()
- const p=Math.max(0,Math.min(1,(h-r.top)/(h+r.height)))
- const edge=Math.min(r.bottom,h-r.top)/Math.min(h,r.height)
- const enter=Math.pow(1-Math.max(0,Math.min(1,edge/(.62+.08*(i%3)))),2)
- const shift=(p-.5)*(i%2?16:12)
- el.style.setProperty('--shift',shift+'%')
- el.style.setProperty('--zoom',1.03+Math.abs(shift)*.02+enter*.12)
- el.style.setProperty('--crop',enter*12+'%')
- el.style.setProperty('--rise',(p<.5?1:-1)*enter*38+'px')
- el.style.setProperty('--alpha',1-.65*enter)
+ if(reduced.matches)return
+ const h=innerHeight,top=stream.getBoundingClientRect().top
+ const offset=Math.min(travel,Math.max(0,(h-pin.offsetHeight)/2-top))
+ const rects=cards.map(c=>c.el.getBoundingClientRect())
+ const stackY=stack.map(b=>b.getBoundingClientRect().top)
+ rail.style.transform='translate3d('+(-offset)+'px,0,0)'
+ stack.forEach((b,i)=>{
+  const progress=i===stack.length-1?0:clamp(1-(stackY[i+1]-stackY[i])/b.offsetHeight)
+  b.style.transform='scale('+(1-.045*progress)+')'
+ })
+ const end=scrollY+h>=document.documentElement.scrollHeight-4
+ cards.forEach(c=>{
+  const {el,i,key,order}=c,r=rects[i]
+  if(!r.height||r.bottom<-200||r.top>h+200)return
+  const y=r.top-c.y
+  const p=clamp((h-y)/(h+r.height))
+  const cascade=['prices','contacts','rules'].includes(key)
+  const d=cascade?order*.09:0
+  let enter=clamp(((h-y)/Math.min(h,r.height)-d)/.68)
+  let a=end?0:(1-enter)**2
+  let x=0,lift=0,zoom=1.04,blur=0,crop=0
+  if(stream.contains(el)||stack.some(b=>b.contains(el)))a=0
+  else if(key==='bath'){blur=10*a;zoom+=.13*a;lift=22*a}
+  else if(key==='shore'){zoom+=.21*p;lift=(.5-p)*(i%2?54:-54)}
+  else if(key==='grill'){x=(order%2?1:-1)*Math.min(128,innerWidth*.18)*a}
+  else if(key==='booking'){crop=47*a;zoom+=.18*a}
+  else {lift=72*a;zoom+=.08*a}
+  const shift=(p-.5)*(i%2?10:-8)
+  c.x=x;c.y=lift
+  el.style.transform='translate3d('+x+'px,'+lift+'px,0)'
+  el.style.setProperty('--shift',shift+'%')
+  el.style.setProperty('--zoom',zoom+Math.abs(shift)*.02)
+  el.style.setProperty('--alpha',1-.95*a)
+  el.style.setProperty('--side',crop+'%')
+  el.style.filter=blur>.05?'blur('+blur+'px)':'none'
  })
 }
 function queue(){if(!frame&&!reduced.matches)frame=requestAnimationFrame(draw)}
-addEventListener('scroll',queue,{passive:true});addEventListener('resize',queue);reduced.addEventListener('change',queue);queue()
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',layout);reduced.addEventListener('change',layout)
+stream.addEventListener('focusin',e=>{
+ if(reduced.matches||!e.target.matches(':focus-visible'))return
+ const b=e.target
+ const dx=clamp((b.offsetLeft+b.offsetWidth/2-pin.clientWidth/2)/travel)*travel
+ scrollTo({top:scrollY+stream.getBoundingClientRect().top-(innerHeight-pin.offsetHeight)/2+dx,behavior:'instant'})
+})
+layout()
 function show(n){
- index=(n+shots.length)%shots.length
- const source=shots[index].firstElementChild
+ index=(n+album.length)%album.length
+ const source={src:data[album[index]],alt:labels[album[index]]||"Лукоморье · Фото "+(index+1)}
  photo.src=source.src;photo.alt=source.alt;if(!reduced.matches)photo.animate([{opacity:.25,transform:"scale(.92)"},{opacity:1,transform:"scale(1)"}],{duration:480,easing:"cubic-bezier(.15,.7,.25,1)"})
- dialog.querySelector('output').textContent=(index+1)+' / '+shots.length
+ dialog.querySelector('output').textContent=(index+1)+' / '+album.length
 }
-document.querySelectorAll("[data-album]").forEach(a=>a.onclick=e=>{e.preventDefault();show(0);dialog.showModal()});shots.forEach((b,i)=>b.onclick=()=>{show(i);dialog.showModal()})
+album=shots.map(b=>Number(b.dataset.photo))
+shots.forEach((b,i)=>{
+ b.querySelector('img').src=data[album[i]]
+ b.onclick=()=>{show(i);dialog.showModal()}
+})
+addEventListener('load',queue)
+
+
 dialog.querySelector('#close').onclick=()=>dialog.close()
 dialog.querySelector('#next').onclick=()=>show(index+1)
 dialog.querySelector('#prev').onclick=()=>show(index-1)
@@ -694,10 +1008,10 @@ for(let i=0;i<190;i++){
  gradient.addColorStop(0,'rgba(255,251,238,.12)');gradient.addColorStop(1,'rgba(255,255,255,0)')
  g.fillStyle=gradient;g.fillRect(x-45,y-45,90,90)
 }
-let last=0,t=0,mist=-5
+let last=0,t=0
 function size(){canvas.width=Math.min(1200,innerWidth);canvas.height=Math.round(canvas.width*innerHeight/innerWidth)}
 size();addEventListener('resize',size)
-addEventListener('mist',()=>mist=t)
+
 function paint(now){
  requestAnimationFrame(paint)
  if(now-last<40)return
@@ -706,13 +1020,25 @@ function paint(now){
  t+=dt
  const w=canvas.width,h=canvas.height
  ctx.clearRect(0,0,w,h)
+ if(document.body.dataset.zone==='grill'){
+ ctx.save()
+ for(let i=0;i<6;i++){
+ const p=(t*.15+i/6)%1;ctx.globalAlpha=.19*sin(p*Math.PI);ctx.drawImage(plume,w*(.25+.17*sin(i+t*.45)),h*(.88-p),w*.74,h*.54)
+ }
+ ctx.globalCompositeOperation='lighter';ctx.shadowColor='#ff6721';ctx.shadowBlur=8
+ for(let i=1;i<=38;i++){
+ const p=(t*(.13+.055*sin(i))+i*.618)%1,x=w*((i*.374)%1)+sin(t*1.7+i)*23,y=h*(1.04-p*.84)
+ ctx.globalAlpha=Math.max(0,sin(p*Math.PI)*(.62+.3*sin(t*5+i)))
+ ctx.fillStyle=i%3?'#ff9339':'#ffe0a2';ctx.beginPath();ctx.ellipse(x,y,1+i%2,2+i%4,sin(i+t),0,Math.PI*2);ctx.fill()
+ }
+ ctx.restore();return
+ }
  for(let i=0;i<9;i++){
  let p=(t/12+i*.317)%1,x=((i*.39)%1+.13*sin(t*.27+i))*w
  ctx.globalAlpha=.21*sin(p*Math.PI)
  ctx.drawImage(plume,x-w*.42,h*(.92-p*.54),w*.88,h*.45)
  }
- let f=(t-mist)/1.4
- if(f<1){ctx.globalAlpha=.52*sin(f*Math.PI);ctx.drawImage(plume,-w*.45,h*(.2-f*.7),w*2,h*1.35)}
+
  if(t<2.6){ctx.globalAlpha=.85*(1-t/2.6);ctx.drawImage(plume,-170,-70-t*42,460,250)}
  for(let i=0;i<3;i++){
  let p=(t/(18+i*3)+i*.35)%1
@@ -724,6 +1050,13 @@ function paint(now){
 }
 requestAnimationFrame(paint)
 const nature=$('#nature')
+function quote(){
+ const rods=$('#rods').checked,guide=$('#guide').checked
+ const amount=1500+500*rods+500*guide
+ $('#sum').textContent=amount.toLocaleString('ru-RU')+' ₽'
+
+}
+$('#rods').onchange=$('#guide').onchange=quote;quote()
 let ac,master,enabled=false
 function soundscape(){
  ac=new AudioContext();master=ac.createGain();master.gain.value=0;master.connect(ac.destination)
@@ -735,9 +1068,18 @@ function soundscape(){
  src.connect(filter).connect(gain).connect(master);src.start()
  const lfo=ac.createOscillator(),amp=ac.createGain();lfo.frequency.value=.09+rand()*.16;amp.gain.value=vol*.24;lfo.connect(amp).connect(gain.gain);lfo.start()
  }
- stream(550,.42);stream(3300,.075)
+ function splash(){
+ if(enabled&&document.body.dataset.zone==='fishing'){
+ const at=ac.currentTime,n=ac.createBufferSource(),f=ac.createBiquadFilter(),v=ac.createGain()
+ n.buffer=noise;f.type='bandpass';f.frequency.setValueAtTime(1650,at);f.frequency.exponentialRampToValueAtTime(320,at+.55)
+ v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(.32,at+.06);v.gain.exponentialRampToValueAtTime(.001,at+.74)
+ n.connect(f).connect(v).connect(master);n.start(at,rand()*3,.8)
+ }
+ setTimeout(splash,7000)
+}
+setTimeout(splash,1500);stream(550,.42);stream(3300,.075)
  function sing(){
- if(enabled)for(let i=0;i<3;i++){
+ if(enabled&&document.body.dataset.zone!=='grill')for(let i=0;i<3;i++){
  let o=ac.createOscillator(),v=ac.createGain(),at=ac.currentTime+i*.19,hz=1900+rand()*520
  o.frequency.setValueAtTime(hz,at);o.frequency.exponentialRampToValueAtTime(hz*1.45,at+.08);o.frequency.exponentialRampToValueAtTime(hz*.9,at+.16)
  v.gain.setValueAtTime(0,at);v.gain.linearRampToValueAtTime(.035,at+.035);v.gain.exponentialRampToValueAtTime(.0001,at+.16)
@@ -745,7 +1087,7 @@ function soundscape(){
  setTimeout(sing,4800+rand()*8500)
  }
  function crack(){
- if(enabled){let o=ac.createBufferSource(),v=ac.createGain(),at=ac.currentTime;o.buffer=noise
+ if(enabled&&document.body.dataset.zone==='grill'){let o=ac.createBufferSource(),v=ac.createGain(),at=ac.currentTime;o.buffer=noise
  v.gain.setValueAtTime(.015+rand()*.105,at);v.gain.exponentialRampToValueAtTime(.0001,at+.012+rand()*.07)
  o.connect(v).connect(master);o.start(at,rand()*6,.1)}
  setTimeout(crack,70+rand()*630)
@@ -759,6 +1101,111 @@ function adjust(){
 }
 nature.onclick=()=>{enabled=!enabled;if(!ac)soundscape();nature.setAttribute('aria-pressed',String(enabled));adjust()}
 document.addEventListener('visibilitychange',adjust)
+})()
+</script><script>(()=>{
+const $=q=>document.querySelector(q),form=$('#requestForm'),services=[...form.querySelectorAll('[data-service]')],fish=services[0],name=$('#guestName'),visit=$('#visit'),preview=$('#preview'),warning=$('#alertText'),extras=[$('#rentRod'),$('#withGuide')]
+const money=n=>n.toLocaleString('ru-RU')+' ₽'
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Vladivostok',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+visit.min=today()
+const parseDate=d=>new Date(d+'T12:00:00Z'),iso=d=>d.toISOString().slice(0,10)
+let cursor=parseDate(today());cursor.setUTCDate(1)
+function renderCalendar(focusDay){
+ const year=cursor.getUTCFullYear(),month=cursor.getUTCMonth()
+ const first=(cursor.getUTCDay()+6)%7,last=new Date(Date.UTC(year,month+1,0)).getUTCDate(),now=today()
+ $('#monthName').textContent=cursor.toLocaleDateString('ru-RU',{year:'numeric',month:'long',timeZone:'UTC'}).replace(' г.','')
+ $('#backMonth').disabled=iso(cursor).slice(0,7)<=now.slice(0,7)
+ const body=$('#days');body.replaceChildren()
+ let row
+ for(let j=0;j<Math.ceil((first+last)/7)*7;j++){
+ if(j%7===0)row=body.insertRow()
+ const cell=row.insertCell(),day=j-first+1
+ if(day<1||day>last)continue
+ const date=new Date(Date.UTC(year,month,day)),key=iso(date),b=document.createElement('button')
+ b.type='button';b.textContent=day;b.dataset.date=key;b.disabled=key<now
+ b.setAttribute('aria-pressed',String(key===visit.value))
+ b.setAttribute('aria-label',date.toLocaleDateString('ru-RU',{dateStyle:'full',timeZone:'UTC'}))
+ if(key===now)b.setAttribute('aria-current','date')
+ b.onclick=()=>chooseDate(key);cell.append(b)
+ }
+ if(focusDay)body.querySelector('[data-date="'+focusDay+'"]')?.focus({preventScroll:true})
+}
+function chooseDate(key){
+ if(key<today()){renderCalendar();return}
+ visit.value=key;cursor=parseDate(key);cursor.setUTCDate(1)
+ $('#picked').textContent='Заезд: '+parseDate(key).toLocaleDateString('ru-RU',{dateStyle:'long',timeZone:'UTC'})
+ renderCalendar(key);refresh()
+}
+$('#todayBtn').onclick=()=>chooseDate(today())
+$('#nextMonth').onclick=()=>{cursor.setUTCMonth(cursor.getUTCMonth()+1);renderCalendar()}
+$('#backMonth').onclick=()=>{cursor.setUTCMonth(cursor.getUTCMonth()-1);renderCalendar()}
+$('#days').onkeydown=e=>{
+ const shift={ArrowLeft:-1,ArrowRight:1,ArrowUp:-7,ArrowDown:7}[e.key]
+ if(!shift||!e.target.dataset.date)return
+ e.preventDefault();const d=parseDate(e.target.dataset.date);d.setUTCDate(d.getUTCDate()+shift)
+ if(iso(d)<today())return
+ const target=iso(d);cursor=d;cursor.setUTCDate(1);renderCalendar(target)
+}
+renderCalendar()
+function refresh(){
+ let items=[],total=0
+ for(const box of services){
+ const el=box.closest('.service').querySelector('.qty'),q=el.querySelector('input')
+ el.hidden=q.disabled=!box.checked
+ if(!box.checked)continue
+ const price=Number(q.value)*Number(box.dataset.rate)
+ const ok=q.validity.valid&&Number.isSafeInteger(price)
+ q.setCustomValidity('')
+ if(!Number.isSafeInteger(price))q.setCustomValidity('Проверьте количество')
+ items.push(box.dataset.title+' — '+(q.value||'…')+' '+box.dataset.unit)
+ total+=ok?price:NaN
+ }
+ $('#extras').hidden=!fish.checked
+ if(fish.checked)extras.forEach((box,i)=>{if(box.checked){items.push(i?'Сопровождение':'Аренда удочек');total+=500}})
+ const sum=Number.isSafeInteger(total)&&total>0?'Предварительно: '+money(total):'Выберите услуги и длительность'
+ $('#requestTotal').textContent=sum
+ name.setCustomValidity(name.value&&!name.value.trim()?'Введите имя':'')
+ const message=['Здравствуйте! Хочу забронировать отдых в «Лукоморье».','Имя: '+(name.value.trim()||'…'),'Дата: '+(visit.value?visit.value.split('-').reverse().join('.'):'…'),'Время: '+($('#arrival').value?$('#arrival').value+' (Владивосток)':'по договорённости'),'Гостей: '+($('#guests').value||'…'),'','Услуги:',...items.map(t=>'• '+t),sum]
+ if($('#wishes').value.trim())message.push('','Пожелания: '+$('#wishes').value.trim())
+ message.push('','Подтвердите, пожалуйста, наличие мест и итоговую стоимость.')
+ preview.textContent=message.join('\n')
+ warning.textContent=''
+ $('#copyText').textContent='Скопировать текст'
+ return total
+}
+document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',()=>{
+ const box=services.find(b=>b.dataset.service===a.dataset.book)
+ if(box)box.checked=true
+ if(a.dataset.book==='fishing'){extras[0].checked=$('#rods').checked;extras[1].checked=$('#guide').checked}
+ refresh()
+ if(!box){location.hash='booking';requestAnimationFrame(()=>services[4].focus({preventScroll:true}))}
+}))
+form.oninput=()=>{
+ if(fish.checked){$('#rods').checked=extras[0].checked;$('#guide').checked=extras[1].checked;$('#rods').dispatchEvent(new Event('change'))}
+ refresh()
+}
+function check(){
+ visit.min=today()
+ const n=refresh()
+ if(!Number.isSafeInteger(n)||n<=0){warning.textContent='Выберите хотя бы одну услугу и укажите длительность.';fish.focus();return false}
+ if(!visit.value||visit.value<today()){
+ warning.textContent='Выберите дату приезда в календаре.'
+ cursor=parseDate(today());cursor.setUTCDate(1);renderCalendar()
+ $('#calendar').scrollIntoView({block:'center'});$('#days button:enabled').focus({preventScroll:true});$('#picked').textContent='Выберите дату приезда';return false}
+ return form.reportValidity()
+}
+form.noValidate=true
+form.onsubmit=e=>{
+ e.preventDefault()
+ if(!check())return
+ const url=e.submitter?.value==='tg'?'https://t.me/+79046273311?text=':'https://wa.me/79046273311?text='
+ window.open(url+encodeURIComponent(preview.textContent),'_blank','noopener,noreferrer')
+}
+$('#copyText').onclick=async()=>{
+ if(!check())return
+ try{await navigator.clipboard.writeText(preview.textContent);$('#copyText').textContent='Скопировано'}catch{
+ const r=document.createRange();r.selectNodeContents(preview);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);warning.textContent='Текст выделен. Скопируйте его в чат.'}
+}
+refresh()
 })()
 </script></body>
 </html>
