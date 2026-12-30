@@ -692,16 +692,43 @@ body:not(.rest) .inSight .etch,body:not(.rest) .amenities.inSight svg{animation:
 (function(h){try{if('animate' in h&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('rv-pre');
 window.__rvFailsafe=setTimeout(function(){h.classList.remove('rv-pre','rv-run');},3500);}}catch(e){}})(document.documentElement);
 </script>
-</head>
+<style>
+@media(max-width:1024px),(pointer:coarse){
+ .motion-on .river-pin{position:relative;top:auto;height:min(104vw,62svh)}
+ .motion-on .river-rail{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#f6d79d #0003}
+ .motion-on #fishing .story .shot{scroll-snap-align:start;flex-basis:min(74vw,52svh)}
+ .scene video.live,.shot{filter:none!important}
+ .shot{clip-path:none!important;touch-action:manipulation}
+ #info .shot img{transition:none}
+ #nature{bottom:calc(14px + env(safe-area-inset-bottom))}
+ .quickWa{bottom:calc(68px + env(safe-area-inset-bottom))}
+ #requestForm input,#requestForm textarea{font-size:16px}
+ #requestForm #calendar{background:rgba(0,0,0,.49)}
+ #calendar #todayBtn{min-height:44px}
+ #requestForm :is(button,input,textarea){scroll-margin-block:90px}
+ #requestForm .service label,.pack label,.answers summary{min-height:44px}
+ body.booking-visible :is(.quickWa,#nature){visibility:hidden}
+ @supports (animation-timeline:view()){
+ @keyframes lakeLift{from{opacity:.55;transform:translateY(14px)}to{opacity:1;transform:none}}
+ @keyframes lakeDrift{from{transform:translateY(-2%) scale(1.06)}to{transform:translateY(2%) scale(1.06)}}
+ body.motion-on:not(.rest) #info .shot:not(.river-rail *):not(:focus-visible){animation:lakeLift auto linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
+ body.motion-on:not(.rest) #info .spread .shot img{animation:lakeDrift auto linear both;animation-timeline:view()}
+ }
+}
+@media(max-width:649px) and (min-height:740px){
+ .stage .spread{width:min(88vw,44svh);top:max(96px,12svh);right:6vw}
+ .stage .spread .shot{aspect-ratio:1.32}
+}
+</style></head>
 <body>
 <div class="scene" aria-hidden="true"><canvas id="air"></canvas>
-    <video data-clip="6338330" muted playsinline loop autoplay class="live" src="media/forest.mp4"></video>
-<video muted playsinline loop data-clip="8027296" preload="metadata" src="media/fishing.mp4"></video>
-<video muted playsinline loop data-clip="9145750" preload="metadata" src="media/steam.mp4"></video>
-<video muted playsinline loop data-clip="5976356" preload="metadata" src="media/tub.mp4"></video>
-<video muted playsinline loop data-clip="16998337" preload="metadata" src="media/evening.mp4"></video>
-<video muted playsinline loop data-clip="3209799" preload="metadata" src="media/grill.mp4"></video>
-<video data-clip="27773032" muted playsinline loop preload="metadata" src="media/sunset.mp4"></video>
+    <video data-clip="6338330" muted playsinline loop autoplay class="live"><source media="(max-width: 1024px), (pointer: coarse)" src="media/small-forest.mp4" type="video/mp4"><source src="media/forest.mp4" type="video/mp4"></video>
+<video muted playsinline loop data-clip="8027296" preload="none"><source media="(max-width: 1024px), (pointer: coarse)" src="media/small-fishing.mp4" type="video/mp4"><source src="media/fishing.mp4" type="video/mp4"></video>
+<video muted playsinline loop data-clip="9145750" preload="none"><source media="(max-width: 1024px), (pointer: coarse)" src="media/small-steam.mp4" type="video/mp4"><source src="media/steam.mp4" type="video/mp4"></video>
+<video muted playsinline loop data-clip="5976356" preload="none"><source media="(max-width: 1024px), (pointer: coarse)" src="media/small-tub.mp4" type="video/mp4"><source src="media/tub.mp4" type="video/mp4"></video>
+<video muted playsinline loop data-clip="16998337" preload="none"><source media="(max-width: 1024px), (pointer: coarse)" src="media/small-evening.mp4" type="video/mp4"><source src="media/evening.mp4" type="video/mp4"></video>
+<video muted playsinline loop data-clip="3209799" preload="none"><source media="(max-width: 1024px), (pointer: coarse)" src="media/small-grill.mp4" type="video/mp4"><source src="media/grill.mp4" type="video/mp4"></video>
+<video data-clip="27773032" muted playsinline loop preload="none"><source media="(max-width: 1024px), (pointer: coarse)" src="media/small-sunset.mp4" type="video/mp4"><source src="media/sunset.mp4" type="video/mp4"></video>
     <div class="shade shade--x"></div>
     <div class="shade shade--y"></div>
     <div class="shade shade--corner"></div>
@@ -843,6 +870,7 @@ window.__rvFailsafe=setTimeout(function(){h.classList.remove('rv-pre','rv-run');
   nav.addEventListener('click',function(e){if(e.target.closest('a')&&nav.classList.contains('is-open'))setOpen(false,false);});
 
 
+const mobileView=matchMedia('(max-width: 1024px), (pointer: coarse)');
 const films=[...document.querySelectorAll('.scene video')]
 const chapters=['home','fishing','bath','shore','rooms','grill','prices','contacts'].map(id=>document.getElementById(id))
 let active=0,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,raf=0
@@ -860,9 +888,11 @@ function update(){
  raf=0
  let next=0
  chapters.forEach((section,i)=>{if(section.getBoundingClientRect().top<=innerHeight*.5)next=i})
- document.body.dataset.zone=chapters[next].id; if(next===7)next=6
+ if(document.body.dataset.zone!==chapters[next].id)document.body.dataset.zone=chapters[next].id; if(next===7)next=6
+ if(!mobileView.matches){
  const warmth=Math.min(1,Math.max(0,(innerHeight*.85-document.getElementById('grill').getBoundingClientRect().top)/innerHeight))
  document.body.style.setProperty('--heat',next===5?warmth:0)
+ }
  if(active===next)return
  active=next;
  const current=films[next]
@@ -892,9 +922,13 @@ state();update();playCurrent()
 const data={"142":"media/lake-1.jpg","0":"media/photo-4.jpg","2":"media/lake-2.jpg","4":"media/lake-3.jpg","6":"media/lake-4.jpg","8":"media/lake-5.jpg","10":"media/lake-6.jpg","12":"media/lake-7.jpg","14":"media/lake-8.jpg","16":"media/lake-9.jpg","18":"media/lake-10.jpg","20":"media/lake-11.jpg","22":"media/lake-12.jpg","24":"media/lake-13.jpg","27":"media/photo-10.jpg","29":"media/photo-6.jpg","30":"media/photo-3.jpg","31":"media/photo-2.jpg","33":"media/photo-7.jpg","34":"media/photo-1.jpg","35":"media/photo-5.jpg","36":"media/photo-9.jpg","38":"media/lake-14.jpg","40":"media/lake-15.jpg","42":"media/lake-16.jpg","44":"media/lake-17.jpg","46":"media/lake-18.jpg","48":"media/lake-19.jpg","50":"media/lake-20.jpg","52":"media/lake-21.jpg","56":"media/lake-22.jpg","58":"media/lake-23.jpg","60":"media/lake-24.jpg","64":"media/lake-25.jpg","66":"media/lake-26.jpg","68":"media/lake-27.jpg","70":"media/lake-28.jpg","72":"media/lake-29.jpg","74":"media/lake-30.jpg","76":"media/lake-31.jpg","80":"media/lake-32.jpg","82":"media/lake-33.jpg","86":"media/lake-34.jpg","88":"media/lake-35.jpg","92":"media/lake-36.jpg","94":"media/lake-37.jpg","96":"media/lake-38.jpg","100":"media/lake-39.jpg","106":"media/lake-40.jpg","108":"media/lake-41.jpg","110":"media/lake-42.jpg","114":"media/lake-43.jpg","116":"media/lake-44.jpg","118":"media/lake-45.jpg","120":"media/lake-46.jpg","122":"media/lake-47.jpg","124":"media/lake-48.jpg","126":"media/lake-49.jpg","128":"media/lake-50.jpg","130":"media/lake-51.jpg","136":"media/lake-52.jpg","138":"media/lake-53.jpg","140":"media/lake-54.jpg"}, groups={"Берег":[56,29,60,27,64,66,68,70,136,138],"Рыбалка":[38,52,124,16,20,18,80],"Баня":[31,72,74,76,82,86,30,88,92,94,96,33,34,106,108],"Чан":[36,58,0,35,114,116,22],"Проживание":[40,24,50,42,48,100,122,126,128,130,110,46,120,44,118],"Двор":[4,8,2,6,10,12,14,140]}, labels={"142":"Отдых в чане на берегу","8":"Стол и скамьи под навесом","27":"Вечер на террасе у воды","29":"Спуск к причалу","31":"Парная с деревянными полками","33":"Комната отдыха","34":"Стол у окна","36":"Чан на террасе","38":"Рыбалка с настила на рассвете","40":"Номер с диваном и окном","50":"Комната с диваном","52":"Рыбак с уловом","56":"Вид с набережной на воду","58":"Вид на воду из чана","60":"Дорожка вдоль берега","64":"Мостки у воды","66":"Площадка у воды","74":"Каменка в парной","76":"Печь в парной","124":"Улов в подсаке"}, all=[56,38,31,36,64,40,52,74,58,8,60,33,...Object.values(groups).flat().filter(id=>![56,38,31,36,64,40,52,74,58,8,60,33].includes(id))]
 let album=all,visible=0
 document.querySelectorAll('[data-open]').forEach(btn=>{
+ btn.firstElementChild.loading='lazy';btn.firstElementChild.decoding='async'
  btn.firstElementChild.src=data[btn.dataset.open]
  btn.onclick=()=>document.querySelector('button[data-photo="'+btn.dataset.open+'"]').click()
 })
+new IntersectionObserver(([entry])=>{
+ document.body.classList.toggle('booking-visible',entry.isIntersecting)
+}).observe(document.getElementById('requestForm'))
 const bag=document.querySelector('.pack')
 const countBag=()=>document.querySelector('#packed').textContent='Собрано '+bag.querySelectorAll(':checked').length+' из '+bag.children.length
 bag.onchange=countBag;countBag()
@@ -905,6 +939,7 @@ document.querySelectorAll('#info .copy,.timeline li,.voices article,.amenities,.
 const shots=[...document.querySelectorAll('.shot')], dialog=document.querySelector('#viewer'), photo=dialog.querySelector('img'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
 
 let index=0,frame=0,start
+const handheld=matchMedia('(max-width: 1024px), (pointer: coarse)')
 const stream=document.querySelector('#fishing .story')
 const pin=document.createElement('div'),rail=document.createElement('div')
 pin.className='river-pin';rail.className='river-rail'
@@ -914,9 +949,11 @@ const cards=shots.map((el,i)=>({el,i,key:el.closest('section')?.id,order:[...el.
 const stack=[...document.querySelectorAll('#rooms .story .band')]
 const clamp=x=>Math.min(1,Math.max(0,x))
 let travel=0
+handheld.addEventListener('change',layout)
 function layout(){
+ if(handheld.matches&&document.body.classList.contains('motion-on')&&!reduced.matches&&!stream.style.height)return
  document.body.classList.toggle('motion-on',!reduced.matches)
- if(reduced.matches){
+ if(reduced.matches||handheld.matches){
   stream.style.height='';rail.style.transform=''
   stack.forEach(b=>b.style.transform='')
   cards.forEach(c=>{c.el.removeAttribute('style');c.x=c.y=0})
@@ -928,7 +965,7 @@ function layout(){
 }
 function draw(){
  frame=0
- if(reduced.matches)return
+ if(reduced.matches||handheld.matches)return
  const h=innerHeight,top=stream.getBoundingClientRect().top
  const offset=Math.min(travel,Math.max(0,(h-pin.offsetHeight)/2-top))
  const rects=cards.map(c=>c.el.getBoundingClientRect())
@@ -965,10 +1002,10 @@ function draw(){
   el.style.filter=blur>.05?'blur('+blur+'px)':'none'
  })
 }
-function queue(){if(!frame&&!reduced.matches)frame=requestAnimationFrame(draw)}
+function queue(){if(!handheld.matches&&!frame&&!reduced.matches)frame=requestAnimationFrame(draw)}
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',layout);reduced.addEventListener('change',layout)
 stream.addEventListener('focusin',e=>{
- if(reduced.matches||!e.target.matches(':focus-visible'))return
+ if(handheld.matches||reduced.matches||!e.target.matches(':focus-visible'))return
  const b=e.target
  const dx=clamp((b.offsetLeft+b.offsetWidth/2-pin.clientWidth/2)/travel)*travel
  scrollTo({top:scrollY+stream.getBoundingClientRect().top-(innerHeight-pin.offsetHeight)/2+dx,behavior:'instant'})
@@ -982,7 +1019,11 @@ function show(n){
 }
 album=shots.map(b=>Number(b.dataset.photo))
 shots.forEach((b,i)=>{
- b.querySelector('img').src=data[album[i]]
+ const img=b.querySelector('img')
+ img.decoding='async'
+ if(b.closest('.stage'))img.fetchPriority='high'
+ else img.loading='lazy'
+ img.src=data[album[i]]
  b.onclick=()=>{show(i);dialog.showModal()}
 })
 addEventListener('load',queue)
@@ -1012,9 +1053,12 @@ let last=0,t=0
 function size(){canvas.width=Math.min(1200,innerWidth);canvas.height=Math.round(canvas.width*innerHeight/innerWidth)}
 size();addEventListener('resize',size)
 
+const lightEffects=matchMedia('(max-width: 1024px), (pointer: coarse)')
+let idleAt=0
+addEventListener('scroll',()=>{idleAt=performance.now()+140},{passive:true})
 function paint(now){
  requestAnimationFrame(paint)
- if(now-last<40)return
+ if(document.body.dataset.zone==='home'||(lightEffects.matches&&(now<idleAt||now-last<80))||now-last<40)return
  let dt=Math.min(.09,(now-last)/1000);last=now
  if(document.body.classList.contains('rest')||$('#viewer').open)return
  t+=dt
